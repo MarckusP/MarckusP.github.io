@@ -303,7 +303,25 @@ export async function createScene({ canvas, mobile: mobile0 = false, reduced = f
     camera.aspect = aspect; camera.updateProjectionMatrix();
     camR = 13; visH = 2 * camR * Math.tan(THREE.MathUtils.degToRad(20));
     const visW = visH * aspect;
-    if (!mobile) { logoScale = Math.min(0.82, visW * 0.5 / 10.6); logoX = visW * 0.235; logoY = -0.1 + visH * 0.2; }       // +20% da altura da tela
+    if (!mobile) {
+      // O "M" e o anel de partículas inteiros ficam no espaço livre à direita do texto do hero: sem cortar na borda e sem cobrir o texto.
+      // A projeção é calculada de verdade (perspectiva + balanço horizontal da câmera), então vale para qualquer proporção de tela.
+      const copy = document.querySelector('.hero-copy'), wpp = visW / innerWidth;             // wpp = unidades de mundo por pixel
+      const left = ((copy ? copy.getBoundingClientRect().right : innerWidth * 0.55) + 24 - innerWidth / 2) * wpp;
+      const right = (innerWidth / 2 - innerWidth * 0.025) * wpp;                              // 2,5% de folga na borda direita (o brilho do bloom vaza ~25 px)
+      const THETA = [0.06, 0.32, 0.58];                                                       // extremos e meio do balanço da câmera (ver tick)
+      const screenX = (x, z, th) => camR * (x * Math.cos(th) - z * Math.sin(th)) / (camR - (x * Math.sin(th) + z * Math.cos(th)));
+      const ringRight = (X, S) => { let m = -1e9; for (const th of THETA) for (let i = 0; i < 48; i++) { orbitPoint(i / 48 * 6.2832, tmp, 1.1); m = Math.max(m, screenX(X + tmp.x * S, tmp.z * S, th)); } return m; };
+      const mLeft = (X, S) => Math.min(...THETA.flatMap(th => [-DEPTH / 2, DEPTH / 2].map(z => screenX(X - 2.2 * S, z * S, th))));
+      let S = 0.82, X = 0;
+      for (; S > 0.45; S -= 0.01) {                                                           // maior escala em que tudo cabe
+        let lo = -visW, hi = visW;                                                            // X em que o anel encosta na folga da direita
+        for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; if (ringRight(mid, S) > right) hi = mid; else lo = mid; }
+        X = lo; if (mLeft(X, S) >= left) break;                                               // e o "M" não passa sobre o texto
+      }
+      logoScale = S; logoX = X;
+      logoY = Math.min(-0.1 + visH * 0.2, visH * 0.5 - visH * (96 / innerHeight) - 2.5 * logoScale + 0.32);   // +20% da altura, mas o topo do anel sempre abaixo do menu
+    }
     else { logoScale = Math.min(0.6, visW * 0.98 / 10.6); logoX = 0; logoY = visH * 0.225; }
     fieldScale = mobile ? 0.5 : Math.min(1, aspect / 1.6);
     mat.uniforms.uAspect.value = aspect;

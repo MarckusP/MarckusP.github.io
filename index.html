@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marcos.DEV — Desenvolvedor Full Stack</title>
+<meta name="description" content="Marcos DEV — desenvolvedor full stack. Interfaces vivas, sistemas sólidos. Projetos, tecnologias e contato.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23C5A059%27 stroke-width=%272%27 stroke-linejoin=%27round%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27black%27/%3E%3Cpath d=%27M5 19V5l7 7 7-7v14%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;800&family=Orbitron:wght@800&family=Bebas+Neue&family=Playfair+Display:wght@900&family=Press+Start+2P&family=Syne:wght@800&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<noscript><style>#preloader{display:none}.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body class="is-loading">
+
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<!-- PRELOADER: órbita → junta no centro (0–100) → explode -->
+<div id="preloader" aria-live="polite" aria-label="Carregando">
+  <canvas id="preCanvas" aria-hidden="true"></canvas>
+  <div class="pre-ui">
+    <div class="pre-count"><span id="preNum">000</span><i>%</i></div>
+    <div class="pre-tag mono">Marcos<b>.DEV</b> · iniciando</div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#hero" aria-label="Marcos.DEV — início">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20V4l9 9 9-9v16"/><path d="M8 20v-5l4 4 4-4v5" opacity=".55"/></svg>
+    <span>Marcos<b>.DEV</b></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Seções">
+    <a href="#sobre" data-nav="sobre"><i>01</i>Sobre</a>
+    <a href="#tecnologias" data-nav="tecnologias"><i>02</i>Tecnologias</a>
+    <a href="#projetos" data-nav="projetos"><i>03</i>Projetos</a>
+    <a href="#processo" data-nav="processo"><i>04</i>Processo</a>
+    <a href="#contato" data-nav="contato"><i>05</i>Contato</a>
+  </nav>
+  <a class="btn btn-sm nav-cta" href="#contato">Vamos conversar</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section id="hero" class="hero" data-scene="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow mono reveal"><span class="dot"></span> Disponível para novos projetos</p>
+        <h1 class="hero-title reveal" aria-label="Marcos.DEV">
+          <span class="ht-name">Marcos</span>
+          <span class="ht-dev"><canvas id="devCanvas" aria-hidden="true"></canvas><span class="sr-only">.DEV</span></span>
+        </h1>
+        <p class="lead reveal">Desenvolvedor full stack que transforma ideias em <em>interfaces vivas</em> e sistemas sólidos — do design ao deploy.</p>
+        <div class="cta reveal">
+          <a class="btn btn-primary" href="#projetos">Ver projetos <span aria-hidden="true">→</span></a>
+          <a class="btn" href="#contato">Falar comigo</a>
+        </div>
+        <ul class="hero-stats reveal">
+          <li><b>Full&nbsp;Stack</b><span>web · mobile · APIs</span></li>
+          <li><b>3D&nbsp;&amp;&nbsp;motion</b><span>WebGL · animação</span></li>
+          <li><b>Cloud</b><span>deploy · CI/CD</span></li>
+        </ul>
+      </div>
+    </div>
+    <a class="scroll-hint mono reveal" href="#sobre" aria-label="Rolar para a próxima seção"><span>role</span><i></i></a>
+  </section>
+
+  <!-- ================= SOBRE ================= -->
+  <section id="sobre" class="section" data-scene="sobre">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="sec-idx mono">01 / Sobre</span>
+        <h2>Código com <em>intenção</em>.</h2>
+        <p class="sec-sub">Do primeiro rascunho ao deploy, cuido de cada camada para o produto parecer simples por fora e ser sólido por dentro.</p>
+      </header>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Sou o Marcos, desenvolvedor full stack. Gosto de problemas que misturam <strong>interface, performance e regra de negócio</strong> — aquele ponto em que o design precisa conversar com o banco de dados.</p>
+          <p>Trabalho com times pequenos e grandes, sempre buscando entregas incrementais, código legível e métricas que provem que o produto melhorou.</p>
+          <p class="note mono">// Texto de exemplo — personalize com a sua história.</p>
+        </div>
+        <figure class="terminal reveal" aria-label="Resumo em formato de código">
+          <div class="term-bar"><i></i><i></i><i></i><span class="mono">marcos.ts</span></div>
+<pre class="mono" id="termCode"><span class="k">const</span> <span class="v">marcos</span> = {
+  <span class="p">papel</span>:    <span class="s">"Full Stack Developer"</span>,
+  <span class="p">foco</span>:     [<span class="s">"web"</span>, <span class="s">"mobile"</span>, <span class="s">"APIs"</span>],
+  <span class="p">gosta</span>:    [<span class="s">"3D"</span>, <span class="s">"performance"</span>, <span class="s">"DX"</span>],
+  <span class="p">entrega</span>:  <span class="s">"do design ao deploy"</span>,
+  <span class="p">status</span>:   <span class="s">"disponível"</span>
+};</pre>
+        </figure>
+      </div>
+      <ul class="stats">
+        <li class="reveal"><b data-count="5" data-suffix="+">0</b><span>anos de experiência</span></li>
+        <li class="reveal" style="--d:.08s"><b data-count="40" data-suffix="+">0</b><span>projetos entregues</span></li>
+        <li class="reveal" style="--d:.16s"><b data-count="12" data-suffix="">0</b><span>tecnologias no dia a dia</span></li>
+        <li class="reveal" style="--d:.24s"><b data-count="24" data-suffix="h">0</b><span>tempo médio de resposta</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= TECNOLOGIAS ================= -->
+  <section id="tecnologias" class="section" data-scene="tecnologias">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="sec-idx mono">02 / Tecnologias</span>
+        <h2>A stack que uso <em>todo dia</em>.</h2>
+        <p class="sec-sub">Ferramentas escolhidas pelo problema, não pela moda.</p>
+      </header>
+      <div class="stack-grid">
+        <article class="stack-card reveal"><h3>Front-end</h3>
+          <ul class="chips"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Three.js</li><li>GSAP</li><li>Vite</li></ul></article>
+        <article class="stack-card reveal" style="--d:.08s"><h3>Back-end</h3>
+          <ul class="chips"><li>Node.js</li><li>Python</li><li>Go</li><li>REST</li><li>GraphQL</li><li>WebSocket</li></ul></article>
+        <article class="stack-card reveal" style="--d:.16s"><h3>Dados</h3>
+          <ul class="chips"><li>PostgreSQL</li><li>Redis</li><li>MongoDB</li><li>Prisma</li><li>SQLite</li></ul></article>
+        <article class="stack-card reveal" style="--d:.24s"><h3>Cloud &amp; DevOps</h3>
+          <ul class="chips"><li>Docker</li><li>AWS</li><li>GitHub Actions</li><li>Nginx</li><li>Linux</li></ul></article>
+        <article class="stack-card reveal" style="--d:.32s"><h3>Qualidade</h3>
+          <ul class="chips"><li>Jest</li><li>Playwright</li><li>ESLint</li><li>Sentry</li></ul></article>
+        <article class="stack-card reveal" style="--d:.4s"><h3>Design &amp; fluxo</h3>
+          <ul class="chips"><li>Figma</li><li>Git</li><li>Notion</li><li>Storybook</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJETOS ================= -->
+  <section id="projetos" class="section" data-scene="projetos">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="sec-idx mono">03 / Projetos</span>
+        <h2>Projetos <em>no ar</em>.</h2>
+        <p class="sec-sub">Sites que criei, navegando ao vivo. Clique em um projeto para ver os detalhes.</p>
+      </header>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESSO ================= -->
+  <section id="processo" class="section" data-scene="processo">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="sec-idx mono">04 / Processo</span>
+        <h2>Da sua ideia ao <em>ar</em>.</h2>
+        <p class="sec-sub">Você não precisa saber de tecnologia. Eu cuido do caminho e te mostro cada passo.</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal"><span class="step-n mono">01</span><h3>A ideia</h3><p>A sua ideia, o seu negócio, o seu projeto. Conversamos para entender o que você quer e aonde pretende chegar.</p></li>
+        <li class="step reveal" style="--d:.1s"><span class="step-n mono">02</span><h3>O desenho</h3><p>Eu transformo a conversa em telas e fluxos. Você vê como vai ficar antes de qualquer linha de código.</p></li>
+        <li class="step reveal" style="--d:.2s"><span class="step-n mono">03</span><h3>A construção</h3><p>Desenvolvo em etapas curtas, mostrando o avanço e ouvindo o seu retorno ao longo do caminho.</p></li>
+        <li class="step reveal" style="--d:.3s"><span class="step-n mono">04</span><h3>No ar</h3><p>Publico o projeto, acompanho o funcionamento e sigo ao seu lado para ele crescer.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= CONTATO ================= -->
+  <section id="contato" class="section section-contact" data-scene="contato">
+    <div class="container contact-grid">
+      <header class="sec-head reveal">
+        <span class="sec-idx mono">05 / Contato</span>
+        <h2>Vamos montar algo <em>juntos</em>?</h2>
+        <p class="sec-sub">Conte rapidamente sobre o projeto. Respondo em até 24 horas.</p>
+        <div class="plans">
+          <p class="plans-t mono">Projetos iniciais</p>
+          <article class="plan">
+            <div><h3>Página de links própria</h3><p>Sua página de links personalizada, com a sua marca, botões e redes sociais.</p></div>
+            <div class="plan-price"><span class="mono">a partir de</span><b>R$&nbsp;180</b><button class="btn btn-sm" type="button" data-plan="Quero uma página de links própria (a partir de R$ 180).">Quero este</button></div>
+          </article>
+          <article class="plan">
+            <div><h3>Pacote: links + landing page</h3><p>Página de links própria mais uma landing page pensada para transformar visitas em contatos.</p></div>
+            <div class="plan-price"><span class="mono">a partir de</span><b>R$&nbsp;450</b><button class="btn btn-sm" type="button" data-plan="Quero o pacote com página de links + landing page (a partir de R$ 450).">Quero este</button></div>
+          </article>
+          <p class="plans-note mono">Valores iniciais. O orçamento final depende do que você precisa.</p>
+        </div>
+        <ul class="direct mono"><li><a href="mailto:marcosmarcospaulo42@gmail.com">marcosmarcospaulo42@gmail.com</a></li><li><a href="https://wa.me/5599984258486" target="_blank" rel="noopener">(99) 98425-8486</a></li></ul>
+        <ul class="socials">
+          <li><a id="lnkMail" href="#" class="mono">E-mail <span>↗</span></a></li>
+          <li><a id="lnkGit" href="#" target="_blank" rel="noopener" class="mono">GitHub <span>↗</span></a></li>
+          <li><a id="lnkIn" href="#" target="_blank" rel="noopener" class="mono">LinkedIn <span>↗</span></a></li>
+          <li><a id="lnkWa" href="#" target="_blank" rel="noopener" class="mono">WhatsApp <span>↗</span></a></li>
+        </ul>
+      </header>
+      <form class="form reveal" id="form" novalidate>
+        <label><span class="mono">Nome</span><input name="nome" autocomplete="name" required placeholder="Como posso te chamar?"></label>
+        <label><span class="mono">E-mail</span><input name="email" type="email" autocomplete="email" required placeholder="voce@empresa.com"></label>
+        <label><span class="mono">Mensagem</span><textarea name="msg" rows="5" required placeholder="Conte sobre o projeto, prazo e objetivo…"></textarea></label>
+        <button class="btn btn-primary" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">→</span></button>
+        <p class="form-status mono" id="formStatus" role="status"></p>
+      </form>
+    </div>
+    <footer class="footer container mono">
+      <span>© <span id="year">2026</span> Marcos.DEV</span>
+      <span>Feito com partículas ✦</span>
+      <a href="#hero">voltar ao topo ↑</a>
+    </footer>
+  </section>
+</main>
+
+<!-- modal de projeto -->
+<dialog id="projModal" class="modal" aria-labelledby="mTitle">
+  <button class="modal-x" data-close aria-label="Fechar">✕</button>
+  <div class="modal-media skel"><video data-m="video" muted loop playsinline preload="none"></video></div>
+  <p class="mono modal-year" data-m="year"></p>
+  <h3 id="mTitle" data-m="title"></h3>
+  <p class="modal-long" data-m="long"></p>
+  <ul class="tags" data-m="tags"></ul>
+  <div class="cta"><a class="btn btn-primary" data-m="demo" href="#" target="_blank" rel="noopener">Visitar site ↗</a></div>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
